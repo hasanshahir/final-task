@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI BAITHAK ARCADE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <div id="floating-tags" class="floating-tags" aria-hidden="true"></div>
+
+    <!-- TITLE SCREEN -->
+    <div id="title-screen" class="overlay-screen active">
+      <div class="title-card">
+        <div class="title-badge-row">
+          <span class="brand-pill">@ai_baithak</span>
+          <span class="brand-pill outline">VENUE: COLABS KARACHI</span>
+        </div>
+
+        <div class="mascot-svg-wrap" aria-label="AI Baithak Robot Mascot">
+          <svg viewBox="0 0 180 180" width="132" height="132" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lightbulb antenna -->
+            <line x1="90" y1="34" x2="90" y2="50" stroke="#FFC629" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="90" cy="24" r="11" fill="#FFC629" stroke="#FFFFFF" stroke-width="2.5"/>
+            <circle cx="87" cy="21" r="3" fill="#FFFFFF"/>
+            <!-- Yellow headphones -->
+            <path d="M44 82 C44 48, 136 48, 136 82" fill="none" stroke="#FFC629" stroke-width="9" stroke-linecap="round"/>
+            <rect x="33" y="72" width="16" height="32" rx="7" fill="#FFC629" stroke="#0B0B10" stroke-width="3"/>
+            <rect x="131" y="72" width="16" height="32" rx="7" fill="#FFC629" stroke="#0B0B10" stroke-width="3"/>
+            <!-- White robot head -->
+            <rect x="48" y="54" width="84" height="62" rx="20" fill="#FFFFFF" stroke="#0B0B10" stroke-width="4"/>
+            <!-- Face visor -->
+            <rect x="58" y="66" width="64" height="36" rx="11" fill="#0B0B10"/>
+            <!-- Glowing eyes -->
+            <circle cx="77" cy="83" r="6" fill="#00F0FF"/>
+            <circle cx="103" cy="83" r="6" fill="#00F0FF"/>
+            <!-- Smile -->
+            <path d="M81 93 Q90 99 99 93" fill="none" stroke="#FFC629" stroke-width="3" stroke-linecap="round"/>
+            <!-- White body -->
+            <rect x="60" y="118" width="60" height="40" rx="14" fill="#FFFFFF" stroke="#0B0B10" stroke-width="4"/>
+            <!-- Yellow chest emblem -->
+            <polygon points="90,126 98,136 90,146 82,136" fill="#FFC629"/>
+            <!-- Mini laptop -->
+            <rect x="64" y="142" width="52" height="22" rx="4" fill="#1A1A26" stroke="#FFC629" stroke-width="2.5"/>
+            <rect x="70" y="147" width="40" height="10" rx="2" fill="#00F0FF" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <h1 class="game-title">AI BAITHAK <span>ARCADE</span></h1>
+        <p class="game-tagline">"Come, Build, Together!"</p>
+
+        <div class="pillars-strip">
+          <span class="pillar-chip" style="--c:#00F0FF">LEARN</span>
+          <span class="pillar-chip" style="--c:#FFC629">BUILD</span>
+          <span class="pillar-chip" style="--c:#FF2A9D">CONNECT</span>
+          <span class="pillar-chip" style="--c:#39FF14">GROW</span>
+        </div>
+
+        <button id="btn-play" class="btn-primary big-play">▶ PLAY</button>
+        <p class="presenter-credit">Presented by <strong>Kamran Sikandar</strong></p>
+      </div>
+    </div>
+
+    <!-- MASCOT TUTORIAL MODAL -->
+    <div id="tutorial-modal" class="overlay-screen">
+      <div class="modal-card">
+        <span class="brand-pill">BYTE • COLABS KARACHI</span>
+        <h2>AI Baithak Studio</h2>
+        <p id="tutorial-text">
+          Visit the 4 stations (<strong>LEARN · BUILD · CONNECT · GROW</strong>) to earn badges &amp; unlock the <strong>BAITHAK CUP</strong>.
+        </p>
+        <div class="controls-grid">
+          <div><kbd>WASD</kbd> Move</div>
+          <div><kbd>E</kbd> Interact</div>
+          <div><kbd>Space</kbd> Emote</div>
+          <div><kbd>M</kbd> Audio</div>
+        </div>
+        <button id="btn-tutorial-go" class="btn-primary">START</button>
+      </div>
+    </div>
+
+    <!-- LOUNGE HUD (Minimal & Clean) -->
+    <div id="lounge-hud" class="lounge-hud hidden">
+      <!-- Top-left compact badge bar -->
+      <div class="top-left-bar">
+        <div id="badge-rack" class="badge-rack">
+          <div class="badge-slot" data-badge="learn" title="LEARN">L</div>
+          <div class="badge-slot" data-badge="build" title="BUILD">B</div>
+          <div class="badge-slot" data-badge="connect" title="CONNECT">C</div>
+          <div class="badge-slot" data-badge="grow" title="GROW">G</div>
+          <div class="badge-slot cup-slot" data-badge="cup" title="BAITHAK CUP">🏆</div>
+        </div>
+      </div>
+
+      <!-- Top-right compact minimap -->
+      <div class="minimap-panel">
+        <canvas id="minimap-canvas" width="132" height="98"></canvas>
+        <div class="minimap-label">COLABS</div>
+      </div>
+
+      <!-- Compact floating interact button -->
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <span class="key-badge">E</span>
+        <span id="interact-label">Play</span>
+      </div>
+
+      <!-- Speech bubble toast -->
+      <div id="speech-toast" class="speech-toast hidden">
+        <strong id="speech-speaker">BYTE</strong>
+        <p id="speech-text"></p>
+      </div>
+
+      <!-- Minimal icon-only quick actions (bottom-right) -->
+      <div class="quick-icon-bar">
+        <button id="btn-quick-mute" class="icon-btn" title="Mute (M)">🔊</button>
+        <button id="btn-quick-menu" class="icon-btn" title="Menu (Esc)">☰</button>
+      </div>
+
+      <!-- Mobile controls -->
+      <div id="mobile-controls" class="mobile-controls">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="mobile-actions">
+          <button id="btn-mobile-emote" class="mobile-btn secondary">✨</button>
+          <button id="btn-mobile-action" class="mobile-btn primary">E</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI-GAME OVERLAY (Orb Drift HUD + Playfield) -->
+    <div id="minigame-overlay" class="overlay-screen minigame-overlay">
+      <div class="mg-shell">
+        <div class="mg-hud">
+          <div class="mg-stat">
+            <span class="mg-stat-label">GOAL</span>
+            <span id="mg-goal" class="mg-stat-val">0 / 120</span>
+          </div>
+          <div class="mg-stat">
+            <span class="mg-stat-label">HP</span>
+            <span id="mg-hp" class="mg-stat-val">♥♥♥</span>
+          </div>
+          <div class="mg-stat">
+            <span class="mg-stat-label">TIME</span>
+            <span id="mg-time" class="mg-stat-val">35.0s</span>
+          </div>
+          <div class="mg-stat">
+            <span class="mg-stat-label">COMBO</span>
+            <span id="mg-combo" class="mg-stat-val">x1</span>
+          </div>
+          <div class="mg-hud-actions">
+            <button id="btn-mg-retry" class="btn-small">RETRY</button>
+            <button id="btn-mg-exit" class="btn-small ghost">EXIT</button>
+          </div>
+        </div>
+        <div class="mg-title-bar">
+          <span id="mg-pillar-tag" class="brand-pill">LEARN</span>
+          <h3 id="mg-game-title">AI or Not?</h3>
+          <span id="mg-subtitle" class="mg-subtitle"></span>
+        </div>
+        <div id="mg-stage" class="mg-stage"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-overlay" class="overlay-screen">
+      <div class="modal-card results-card">
+        <div id="res-pillar" class="brand-pill">LEARN</div>
+        <h2 id="res-title">STAGE CLEAR!</h2>
+        <div id="res-stars" class="res-stars">★★★</div>
+        <div class="res-stats">
+          <div><span>SCORE</span><strong id="res-score">0</strong></div>
+          <div><span>BEST</span><strong id="res-best">0</strong></div>
+        </div>
+        <div id="res-badge-banner" class="res-badge-banner hidden"></div>
+        <div id="res-leaderboard" class="res-leaderboard hidden"></div>
+        <div class="res-actions">
+          <button id="btn-res-retry" class="btn-secondary">RETRY</button>
+          <button id="btn-res-lounge" class="btn-primary">BACK TO LOUNGE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MENU -->
+    <div id="pause-overlay" class="overlay-screen">
+      <div class="modal-card pause-card">
+        <span class="brand-pill">LOUNGE MENU</span>
+        <h2>PAUSED</h2>
+        <p class="pause-sub">AI Baithak Arcade • @ai_baithak</p>
+        <div class="pause-actions">
+          <button id="btn-pause-resume" class="btn-primary">RESUME</button>
+          <button id="btn-pause-mute" class="btn-secondary">TOGGLE AUDIO (M)</button>
+          <button id="btn-pause-help" class="btn-secondary">HOW TO PLAY</button>
+          <button id="btn-pause-reset" class="btn-danger">RESET SAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

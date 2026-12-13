@@ -1,0 +1,22 @@
+[
+  { "name": "Pocket Calculator", "emoji": "🧮", "isAI": false, "why": "Follows fixed math formulas every time." },
+  { "name": "Email Spam Filter", "emoji": "📧", "isAI": true, "why": "Learns spam patterns from millions of emails." },
+  { "name": "Ceiling Fan", "emoji": "🌀", "isAI": false, "why": "Just spins at the fixed speed you select." },
+  { "name": "Keyboard Autocomplete", "emoji": "⌨️", "isAI": true, "why": "Predicts your next word from language patterns." },
+  { "name": "Face Photo Filter", "emoji": "🤳", "isAI": true, "why": "Detects facial landmarks using vision models." },
+  { "name": "Digital Alarm Clock", "emoji": "⏰", "isAI": false, "why": "Rings at an exact fixed time rule." },
+  { "name": "YouTube Recommendations", "emoji": "📺", "isAI": true, "why": "Learns your watch history patterns." },
+  { "name": "Traffic Light Timer", "emoji": "🚦", "isAI": false, "why": "Cycles on a fixed countdown timer." },
+  { "name": "Voice Assistant", "emoji": "🎙️", "isAI": true, "why": "Converts speech patterns into intent." },
+  { "name": "Microwave Timer", "emoji": "🍲", "isAI": false, "why": "Heats for the exact seconds you enter." },
+  { "name": "Live Language Translator", "emoji": "🌐", "isAI": true, "why": "Uses neural networks trained on bilingual text." },
+  { "name": "Light Switch", "emoji": "💡", "isAI": false, "why": "Simple on/off electrical circuit." },
+  { "name": "Fraud Alert on Card", "emoji": "💳", "isAI": true, "why": "Spots unusual spending patterns in real time." },
+  { "name": "Vending Machine", "emoji": "🥤", "isAI": false, "why": "Drops the fixed slot matching your code." },
+  { "name": "AI Image Generator", "emoji": "🎨", "isAI": true, "why": "Creates new pixels from learned visual patterns." },
+  { "name": "Mechanical Toaster", "emoji": "🍞", "isAI": false, "why": "Pops up on a simple heat/timer spring." },
+  { "name": "Maps Traffic ETA", "emoji": "🗺️", "isAI": true, "why": "Predicts jams from live & historical road patterns." },
+  { "name": "Barcode Scanner", "emoji": "🛒", "isAI": false, "why": "Looks up a fixed number in a price table." },
+  { "name": "Music Discovery Mix", "emoji": "🎧", "isAI": true, "why": "Groups songs by audio & listening patterns." },
+  { "name": "Elevator Floor Button", "emoji": "🛗", "isAI": false, "why": "Follows fixed floor-queue rules." }
+]
